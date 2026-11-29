@@ -3,6 +3,7 @@
   if (!/^G-[A-Z0-9]+$/.test(id || '')) return;
   const choiceKey = 'whbc-analytics-consent-v1';
   let started = false;
+  let settingsTrigger;
   let choice;
   try { choice = localStorage.getItem(choiceKey); } catch {}
   const path = location.pathname === '/index.html' ? '/' : location.pathname;
@@ -48,7 +49,7 @@
   document.body.append(banner);
   document.querySelectorAll('[data-analytics-settings]').forEach(button => {
     button.hidden = false;
-    button.addEventListener('click', () => { banner.hidden = false; banner.querySelector('button').focus(); });
+    button.addEventListener('click', () => { settingsTrigger = button; banner.hidden = false; banner.querySelector('button').focus(); });
   });
   banner.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
     choice = button.dataset.choice;
@@ -56,6 +57,8 @@
     banner.hidden = true;
     window['ga-disable-' + id] = choice !== 'allow';
     if (choice === 'allow') start();
+    settingsTrigger?.focus();
+    settingsTrigger = undefined;
   }));
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="tel:"]');

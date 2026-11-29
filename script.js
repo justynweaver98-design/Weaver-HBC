@@ -19,7 +19,7 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-window.matchMedia('(min-width: 1121px)').addEventListener('change', () => setMenu(false));
+window.matchMedia('(min-width: 1241px)').addEventListener('change', () => setMenu(false));
 
 const viewer = document.querySelector('.modal');
 if (viewer) {
